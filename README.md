@@ -1,25 +1,38 @@
+# Create: Frontier Harvest
 
-Installation information
-=======
+An add-on mod for NeoForge 1.21.1, built around [Create](https://github.com/Creators-of-Create/Create) and
+[Farmer's Delight](https://github.com/vectorwing/FarmersDelight), set in a world of floating islands.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+The mod is developed alongside the *Aeroginner* modpack. It provides the Java-side content that KubeJS cannot
+express: custom machines, Ponder scenes, GUIs and deep integration with Create and Farmer's Delight.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Environment
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+| Item | Value |
+|---|---|
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.250 |
+| Java | 21 |
+| Create | 6.0.10-280 |
+| Farmer's Delight | 1.21.1-1.3.4 |
+| Mod id | `frontier_harvest` |
+| Package | `io.github.rinfox0422.frontier_harvest` |
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+## Building
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+```bash
+./gradlew build
+```
+
+The first build downloads the NeoForge userdev artifacts and decompiles Minecraft, which takes a while.
+The resulting jar is written to `build/libs/`.
+
+To launch a development client:
+
+```bash
+./gradlew runClient
+```
+
+## License
+
+All Rights Reserved.

@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package io.github.rinfox0422.frontier_harvest;
 
 import java.util.List;
 import java.util.Set;

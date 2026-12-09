@@ -1,0 +1,13 @@
+{
+  "itemGroup.frontier_harvest": "Create: Frontier Harvest",
+  "block.frontier_harvest.example_block": "Example Block",
+  "item.frontier_harvest.example_item": "Example Item",
+
+  "frontier_harvest.configuration.title": "Frontier Harvest Configs",
+  "frontier_harvest.configuration.section.frontier_harvest.common.toml": "Frontier Harvest Configs",
+  "frontier_harvest.configuration.section.frontier_harvest.common.toml.title": "Frontier Harvest Configs",
+  "frontier_harvest.configuration.items": "Item List",
+  "frontier_harvest.configuration.logDirtBlock": "Log Dirt Block",
+  "frontier_harvest.configuration.magicNumberIntroduction": "Magic Number Text",
+  "frontier_harvest.configuration.magicNumber": "Magic Number"
+}
