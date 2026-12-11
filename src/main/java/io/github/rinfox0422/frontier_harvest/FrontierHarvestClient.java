@@ -1,31 +1,33 @@
 package io.github.rinfox0422.frontier_harvest;
 
-import net.minecraft.client.Minecraft;
+import io.github.rinfox0422.frontier_harvest.registry.ModBlocks;
+
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-// This class will not load on dedicated servers. Accessing client side code from here is safe.
+/**
+ * Client-only entry point.
+ *
+ * <p>Deferred registry objects can only be resolved after registration has finished, so render
+ * layers are assigned in {@link FMLClientSetupEvent} rather than in the constructor. Resolving a
+ * {@code DeferredBlock} too early throws "Trying to access unbound value".</p>
+ */
 @Mod(value = FrontierHarvest.MODID, dist = Dist.CLIENT)
-// You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-@EventBusSubscriber(modid = FrontierHarvest.MODID, value = Dist.CLIENT)
 public class FrontierHarvestClient {
-    public FrontierHarvestClient(ModContainer container) {
-        // Allows NeoForge to create a config screen for this mod's configs.
-        // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
-        // Do not forget to add translations for your config options to the en_us.json file.
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    public FrontierHarvestClient(IEventBus modEventBus, ModContainer container) {
+        modEventBus.addListener(this::clientSetup);
     }
 
-    @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        FrontierHarvest.LOGGER.info("HELLO FROM CLIENT SETUP");
-        FrontierHarvest.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    private void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            // Cross shaped models need a cutout render type, otherwise the transparent parts render black.
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CANOLA_CROP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_CANOLA.get(), RenderType.cutout());
+        });
     }
 }

@@ -38,3 +38,5 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+# Third-party mod jars used for local development only, never committed.
+libs/

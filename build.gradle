@@ -27,7 +27,14 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // Create, Ponder and Flywheel are published here.
+    maven { url = 'https://maven.createmod.net' }
+    // Registrate snapshots.
+    maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    // JEI.
+    maven { url = 'https://maven.blamejared.com' }
+    // Fallback for jars dropped into libs/.
+    flatDir { dirs 'libs' }
 }
 
 base {
@@ -116,27 +123,30 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // ---- Create ----
+    // Pinned to the build shipped in the Aeroginner pack. The "slim" artifact excludes the
+    // nested jars, so Ponder / Flywheel / Registrate have to be declared explicitly.
+    compileOnly("com.simibubi.create:create-1.21.1:6.0.10-280:slim") { transitive = false }
+    compileOnly "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+    compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.6"
+    compileOnly "com.tterrag.registrate:Registrate:MC1.21-1.3.0+67"
 
-    // Example mod dependency using a mod jar from ./libs with a flat dir repository
-    // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
-    // The group id is ignored when searching -- in this case, it is "blank"
-    // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
+    localRuntime("com.simibubi.create:create-1.21.1:6.0.10-280:slim") { transitive = false }
+    localRuntime "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+    localRuntime "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
+    localRuntime "com.tterrag.registrate:Registrate:MC1.21-1.3.0+67"
 
-    // Example mod dependency using a file as dependency
-    // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
+    // ---- Farmer's Delight ----
+    // No official maven, and 1.3.4 ships no api package: the jar is pinned by exact version,
+    // so all class references must come from libs/FarmersDelight-1.21.1-1.3.4.jar.
+    compileOnly files('libs/FarmersDelight-1.21.1-1.3.4.jar')
+    localRuntime files('libs/FarmersDelight-1.21.1-1.3.4.jar')
 
-    // Example project dependency using a sister or child project:
-    // implementation project(":myproject")
-
-    // For more info:
-    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
-    // http://www.gradle.org/docs/current/userguide/dependency_management.html
+    // ---- JEI ----
+    // Version is pinned to the one shipped in the Aeroginner pack, which is known to be stable.
+    compileOnly "mezz.jei:jei-1.21.1-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

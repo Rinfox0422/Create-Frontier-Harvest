@@ -1,0 +1,8 @@
+{
+  "block.frontier_harvest.canola_crop": "Canola",
+  "block.frontier_harvest.wild_canola": "Wild Canola",
+  "item.frontier_harvest.canola": "Canola",
+  "item.frontier_harvest.canola_oil": "Canola Oil",
+  "item.frontier_harvest.canola_seeds": "Canola Seeds",
+  "itemGroup.frontier_harvest": "Create: Frontier Harvest"
+}

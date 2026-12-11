@@ -88,6 +88,23 @@ processed goods to the technological progression, forming a self-sustaining loop
     ordering="NONE"
     side="BOTH"
 
+# Create is the core dependency: without it the mod has no machines to hook into.
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.10,6.1.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Farmer's Delight is recommended rather than required: the content of this mod works without it,
+# but cooking and cutting integration only appears when it is installed.
+[[dependencies.${mod_id}]]
+    modId="farmersdelight"
+    type="optional"
+    versionRange="[1.3.4,1.4)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.
