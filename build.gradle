@@ -136,11 +136,20 @@ dependencies {
     localRuntime "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
     localRuntime "com.tterrag.registrate:Registrate:MC1.21-1.3.0+67"
 
-    // ---- Farmer's Delight ----
-    // No official maven, and 1.3.4 ships no api package: the jar is pinned by exact version,
-    // so all class references must come from libs/FarmersDelight-1.21.1-1.3.4.jar.
-    compileOnly files('libs/FarmersDelight-1.21.1-1.3.4.jar')
-    localRuntime files('libs/FarmersDelight-1.21.1-1.3.4.jar')
+    // ---- Farmer's Delight (soft dependency) ----
+    // Farmer's Delight is declared as "optional" in neoforge.mods.toml: the mod must run without it.
+    // It is only needed on the compile classpath when code directly references its classes, and it
+    // must never be published as a required dependency. The jar has no official maven, so it is kept
+    // in libs/ locally and is deliberately not committed.
+    // The existence check keeps cloud builds (GitHub Actions, which has no libs/) working: when the
+    // jar is absent the integration is skipped instead of failing the build.
+    def farmersDelightJar = file('libs/FarmersDelight-1.21.1-1.3.4.jar')
+    if (farmersDelightJar.exists()) {
+        compileOnly files(farmersDelightJar)
+        localRuntime files(farmersDelightJar)
+    } else {
+        logger.lifecycle('Farmer\'s Delight jar not found in libs/; compile-time integration is disabled.')
+    }
 
     // ---- JEI ----
     // Version is pinned to the one shipped in the Aeroginner pack, which is known to be stable.
