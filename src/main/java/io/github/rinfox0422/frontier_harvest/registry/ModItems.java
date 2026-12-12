@@ -21,6 +21,14 @@ public final class ModItems {
     /** Oil extracted from canola seeds. Registered now so the texture and name already exist. */
     public static final DeferredItem<Item> CANOLA_OIL = ITEMS.registerSimpleItem("canola_oil");
 
+    /** Grape seeds plant the seedling block, which later turns into the mature vine. */
+    public static final DeferredItem<Item> GRAPE_SEEDS = ITEMS.registerItem(
+            "grape_seeds",
+            properties -> new ItemNameBlockItem(ModBlocks.BUDDING_GRAPE.get(), properties));
+
+    /** Harvested grapes. */
+    public static final DeferredItem<Item> GRAPE = ITEMS.registerSimpleItem("grape");
+
     private ModItems() {
     }
 }

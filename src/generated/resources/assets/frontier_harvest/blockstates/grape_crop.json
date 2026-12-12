@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "frontier_harvest:block/grape_stage0"
+    },
+    "age=1": {
+      "model": "frontier_harvest:block/grape_stage1"
+    },
+    "age=2": {
+      "model": "frontier_harvest:block/grape_stage2"
+    },
+    "age=3": {
+      "model": "frontier_harvest:block/grape_stage3"
+    }
+  }
+}

@@ -40,6 +40,8 @@ public class FrontierHarvest {
                         output.accept(ModItems.CANOLA_SEEDS.get());
                         output.accept(ModItems.CANOLA.get());
                         output.accept(ModItems.CANOLA_OIL.get());
+                        output.accept(ModItems.GRAPE_SEEDS.get());
+                        output.accept(ModItems.GRAPE.get());
                     })
                     .build());
 

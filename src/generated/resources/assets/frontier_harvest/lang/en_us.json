@@ -1,8 +1,13 @@
 {
+  "block.frontier_harvest.budding_grape": "Budding Grape",
   "block.frontier_harvest.canola_crop": "Canola",
+  "block.frontier_harvest.grape_crop": "Grape",
+  "block.frontier_harvest.grape_vine": "Grape Vine",
   "block.frontier_harvest.wild_canola": "Wild Canola",
   "item.frontier_harvest.canola": "Canola",
   "item.frontier_harvest.canola_oil": "Canola Oil",
   "item.frontier_harvest.canola_seeds": "Canola Seeds",
+  "item.frontier_harvest.grape": "Grape",
+  "item.frontier_harvest.grape_seeds": "Grape Seeds",
   "itemGroup.frontier_harvest": "Create: Frontier Harvest"
 }

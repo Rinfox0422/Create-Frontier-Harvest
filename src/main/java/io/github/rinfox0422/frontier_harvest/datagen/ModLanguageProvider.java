@@ -29,9 +29,14 @@ public class ModLanguageProvider extends LanguageProvider {
 
         add("block." + FrontierHarvest.MODID + ".canola_crop", chinese ? "油菜" : "Canola");
         add("block." + FrontierHarvest.MODID + ".wild_canola", chinese ? "野生油菜" : "Wild Canola");
+        add("block." + FrontierHarvest.MODID + ".budding_grape", chinese ? "葡萄幼苗" : "Budding Grape");
+        add("block." + FrontierHarvest.MODID + ".grape_crop", chinese ? "葡萄" : "Grape");
+        add("block." + FrontierHarvest.MODID + ".grape_vine", chinese ? "葡萄藤" : "Grape Vine");
 
         add("item." + FrontierHarvest.MODID + ".canola_seeds", chinese ? "油菜种子" : "Canola Seeds");
         add("item." + FrontierHarvest.MODID + ".canola", chinese ? "油菜籽" : "Canola");
         add("item." + FrontierHarvest.MODID + ".canola_oil", chinese ? "菜籽油" : "Canola Oil");
+        add("item." + FrontierHarvest.MODID + ".grape_seeds", chinese ? "葡萄种子" : "Grape Seeds");
+        add("item." + FrontierHarvest.MODID + ".grape", chinese ? "葡萄" : "Grape");
     }
 }

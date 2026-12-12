@@ -21,5 +21,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CANOLA_SEEDS.get());
         basicItem(ModItems.CANOLA.get());
         basicItem(ModItems.CANOLA_OIL.get());
+        basicItem(ModItems.GRAPE_SEEDS.get());
+        basicItem(ModItems.GRAPE.get());
     }
 }
